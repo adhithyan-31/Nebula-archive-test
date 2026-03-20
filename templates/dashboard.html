@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2>Welcome back, Voyager <span class="highlight">{{ username }}</span>!</h2>
+</div>
+
+<div class="dashboard-content">
+    <div class="left-column">
+        <div class="info-card">
+            <h3>Closest Stars to Earth</h3>
+            <ul class="star-list">
+                <li><strong>Proxima Centauri</strong>: 4.24 ly</li>
+                <li><strong>Alpha Centauri A & B</strong>: 4.36 ly</li>
+                <li><strong>Barnard's Star</strong>: 5.96 ly</li>
+                <li><strong>Wolf 359</strong>: 7.78 ly</li>
+                <li><strong>Lalande 21185</strong>: 8.29 ly</li>
+                <li><strong>Sirius A & B</strong>: 8.60 ly</li>
+            </ul>
+        </div>
+        
+        <div class="add-note-card">
+            <h3>Log a Cosmic Observation</h3>
+            <form method="POST" action="{{ url_for('add_note') }}">
+                <div class="form-group">
+                    <textarea name="content" rows="4" placeholder="Record your star coordinates or thoughts here..." required></textarea>
+                </div>
+                <button type="submit" class="btn-success">Save Log</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="notes-list">
+        <h3>Your Archives</h3>
+        {% if notes %}
+            <div class="notes-grid">
+                {% for note in notes %}
+                <div class="note-card">
+                    <p class="note-text">{{ note.content }}</p>
+                    <form class="delete-form" method="POST" action="{{ url_for('delete_note', note_id=note.id) }}">
+                        <button type="submit" class="btn-danger btn-sm">Delete</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">Your archive is empty. Start logging the cosmos.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

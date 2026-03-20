@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-card">
+    <h2>Access Portal</h2>
+    <form method="POST" action="{{ url_for('login') }}">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <!-- Intentional flaw text input used instead of email to avoid browser validation -->
+            <input type="text" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn-primary">Authenticate</button>
+    </form>
+    <p class="auth-link">Not an explorer yet? <a href="{{ url_for('register') }}">Join the Archive</a></p>
+</div>
+{% endblock %}
